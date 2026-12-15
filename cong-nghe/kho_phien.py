@@ -18,27 +18,56 @@ Chỉ dùng thư viện chuẩn. Không ghi giá trị gốc ra đĩa."""
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 
 from quet_pii import quet
 
 
 class KhoPhien:
+    _MAU_THE = re.compile(r"<[A-Z_]+_\d+>")
+
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        self._di: dict[str, dict[str, str]] = {}
+        self._ve: dict[str, dict[str, str]] = {}
+        self._dem: dict[str, dict[str, int]] = {}
 
     def che(self, phien: str, van_ban: str) -> str:
         """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        tim = [(loai, gt) for loai, gt in quet(van_ban) if gt and gt in van_ban]
+        if not tim:
+            return van_ban
+        bang_di = self._di.setdefault(phien, {})
+        bang_ve = self._ve.setdefault(phien, {})
+        dem = self._dem.setdefault(phien, {})
+
+        # Sắp theo vị trí xuất hiện đầu tiên trong câu để đánh số thẻ tự nhiên từ trái sang phải.
+        da_thay: dict[str, str] = {}
+        for loai, gt in sorted(tim, key=lambda x: van_ban.find(x[1])):
+            if gt in da_thay:
+                continue
+            if gt not in bang_di:
+                dem[loai] = dem.get(loai, 0) + 1
+                the = f"<{loai}_{dem[loai]}>"
+                bang_di[gt] = the
+                bang_ve[the] = gt
+            da_thay[gt] = bang_di[gt]
+
+        mau = re.compile("|".join(re.escape(g) for g in sorted(da_thay, key=len, reverse=True)))
+        return mau.sub(lambda m: da_thay[m.group(0)], van_ban)
 
     def mo(self, phien: str, van_ban: str) -> str:
         """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        bang_ve = self._ve.get(phien)
+        if not bang_ve:
+            return van_ban
+        return self._MAU_THE.sub(lambda m: bang_ve.get(m.group(0), m.group(0)), van_ban)
 
     def dong(self, phien: str) -> None:
         """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        self._di.pop(phien, None)
+        self._ve.pop(phien, None)
+        self._dem.pop(phien, None)
 
 
 def main() -> int:

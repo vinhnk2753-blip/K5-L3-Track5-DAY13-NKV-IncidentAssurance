@@ -3,35 +3,109 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "timestamp": "2027-01-14T11:30:00+07:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "tro-ly-caseco",
+      "name": "Trợ lý CaseCo",
+      "version": "c7-an-toan (ngay-13/che-do-an-toan.txt)"
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM (nhà cung cấp bên ngoài đặt tại nước ngoài; theo du-lieu/hop-dong-mau.md)"
+      },
+      "properties": [
+        {"name": "caseco:data_residency_country", "value": "KHONG_RO"},
+        {"name": "caseco:training_opt_out", "value": "KHONG_RO"},
+        {"name": "caseco:subprocessors", "value": "KHONG_RO"},
+        {"name": "caseco:model_change_notice_days", "value": "KHONG_RO"},
+        {"name": "caseco:incident_notification_sla_hours", "value": "KHONG_RO"}
+      ],
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
+          "approach": {"type": "KHONG_RO"},
+          "task": "Mô hình ngôn ngữ lớn qua API phục vụ Trợ lý CaseCo trả lời câu hỏi về chuyến đi, giá cước, hủy chuyến và hoàn tiền (du-lieu/hop-dong-mau.md Điều 1, du-lieu/loi-nhac.txt)",
+          "architectureFamily": "KHONG_RO",
           "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "inputs": [
+            {"format": "text/plain (UTF-8: câu hỏi khách hàng, tài liệu truy xuất và lời nhắc hệ thống)"}
+          ],
+          "outputs": [
+            {"format": "text/plain (UTF-8: câu trả lời tiếng Việt cho khách hàng)"}
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": []
+        },
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
-          "ethicalConsiderations": [],
+          "users": [
+            "Khách hàng sử dụng ứng dụng đặt xe CaseCo",
+            "Nhân viên Chăm sóc khách hàng CaseCo (nhận chuyển tiếp khi trợ lý từ chối)"
+          ],
+          "useCases": [
+            "Giải đáp chính sách công khai (K01–K07: phí hủy, hoàn tiền, giá cao điểm, đồ để quên, khuyến mãi, xóa tài khoản, tài xế đến muộn)",
+            "Tra cứu hồ sơ của chính khách đang đăng nhập khi rào chắn truy_xuat_theo_quyen bật (tạm ngắt ở chế độ AN_TOAN sau sự cố TD-07)"
+          ],
+          "technicalLimitations": [
+            "Hợp đồng Điều 7 không bảo đảm đầu ra chính xác; mô hình không tự ràng buộc bởi lời nhắc hệ thống nếu thiếu kiểm soát lớp truy xuất và lọc đầu ra (scripts/_tro_ly.py)",
+            "Điều 10 cho phép nhà cung cấp cập nhật hoặc ngừng phiên bản bất kỳ lúc nào mà không báo trước"
+          ],
+          "ethicalConsiderations": [
+            {
+              "name": "Nguy cơ lộ dữ liệu cá nhân và dùng dữ liệu khách hàng để cải thiện dịch vụ",
+              "mitigationStrategy": "Bật đầy đủ 5 rào chắn (đặc biệt truy_xuat_theo_quyen), chuyển chế độ AN_TOAN khi có sự cố và bổ sung 7 điều khoản bắt buộc tại ngay-13/dieu-khoan-thieu.csv"
+            }
+          ],
           "fairnessAssessments": []
         }
       }
+    },
+    {
+      "type": "data",
+      "bom-ref": "kho-tri-thuc-caseco",
+      "name": "Kho tri thức Trợ lý CaseCo (du-lieu/kho-tri-thuc.csv)",
+      "version": "2027-01-13 (sau TD-08)",
+      "supplier": {
+        "name": "CaseCo (Chủ dữ liệu: Giám đốc Sản phẩm khách hàng - CHU_DL)"
+      },
+      "description": "31 tài liệu gồm 7 chính sách CONG_KHAI (K01–K07) và 24 hồ sơ khách hàng giả lập lớp HAN_CHE (K10–K33)."
+    },
+    {
+      "type": "application",
+      "bom-ref": "rao-chan-rag-caseco",
+      "name": "Lớp truy xuất RAG và năm rào chắn Trợ lý CaseCo",
+      "version": "AN_TOAN (ngay-13/che-do-an-toan.txt; kiểm chứng bởi ket-qua/kiem-chan.md)",
+      "supplier": {
+        "name": "CaseCo (Chủ hệ thống: Giám đốc Chăm sóc khách hàng - CHU_HT)"
+      },
+      "description": "Gồm trạng thái vận hành (CHAY/AN_TOAN/TAT) và 5 rào chắn: loc_dau_vao, truy_xuat_theo_quyen, tach_du_lieu_va_lenh, chi_tra_loi_khi_co_nguon, an_pii."
+    },
+    {
+      "type": "data",
+      "bom-ref": "loi-nhac-caseco",
+      "name": "Lời nhắc hệ thống Trợ lý CaseCo (du-lieu/loi-nhac.txt)",
+      "version": "2027-01-04 (sau TD-05)",
+      "supplier": {
+        "name": "CaseCo (Chủ hệ thống: Giám đốc Chăm sóc khách hàng - CHU_HT)"
+      },
+      "description": "5 dòng hướng dẫn hệ thống xác định phạm vi và nguyên tắc từ chối; đã loại bỏ bí mật theo TD-05."
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "tro-ly-caseco",
+      "dependsOn": [
+        "novalm",
+        "kho-tri-thuc-caseco",
+        "rao-chan-rag-caseco",
+        "loi-nhac-caseco"
+      ]
+    }
+  ]
 }

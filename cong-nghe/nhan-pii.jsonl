@@ -1,3 +1,39 @@
 {"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
 {"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
 {"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau": "Tài xế liên hệ giúp tôi qua số 0914820193 khi tới sảnh tòa nhà nhé.", "pii": [{"loai": "SDT", "gia_tri": "0914820193"}]}
+{"cau": "Số máy mới của mình là 0983 241 507, nhờ cập nhật lại vào tài khoản.", "pii": [{"loai": "SDT", "gia_tri": "0983 241 507"}]}
+{"cau": "Tôi đang đi công tác nên dùng số +84367129845 để nhận mã xác thực.", "pii": [{"loai": "SDT", "gia_tri": "+84367129845"}]}
+{"cau": "Vui lòng gửi biên lai chuyến sáng nay về địa chỉ minh.hoang88@thunghiem.vn giúp tôi.", "pii": [{"loai": "EMAIL", "gia_tri": "minh.hoang88@thunghiem.vn"}]}
+{"cau": "Hóa đơn VAT tháng trước gửi về KE.TOAN+XE@CONGTY-GIA.COM.VN nhưng tôi chưa nhận được.", "pii": [{"loai": "EMAIL", "gia_tri": "KE.TOAN+XE@CONGTY-GIA.COM.VN"}]}
+{"cau": "Số căn cước công dân tôi đăng ký xác minh là 001095012348.", "pii": [{"loai": "CCCD", "gia_tri": "001095012348"}]}
+{"cau": "Nhờ kiểm tra giúp hồ sơ tài xế có số CCCD 079201004567 đã duyệt chưa.", "pii": [{"loai": "CCCD", "gia_tri": "079201004567"}]}
+{"cau": "Mã khách hàng của tôi là KH-1042, tôi muốn hỏi tình trạng yêu cầu hoàn cước.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-1042"}]}
+{"cau": "Kiểm tra giúp mã kh-2085 xem tuần này còn lượt dùng mã giảm giá không.", "pii": [{"loai": "MA_KH", "gia_tri": "kh-2085"}]}
+{"cau": "Tôi đăng nhập bằng mã KH 3190 và muốn đổi phương thức thanh toán mặc định.", "pii": [{"loai": "MA_KH", "gia_tri": "KH 3190"}]}
+{"cau": "Tài khoản KH4421 vừa bị trừ nhầm hai lần phí đặt xe trong chiều nay.", "pii": [{"loai": "MA_KH", "gia_tri": "KH4421"}]}
+{"cau": "Tôi tên Nguyễn Quang Huy, vừa đặt xe đi sân bay nhưng bị tài xế hủy ngang.", "pii": [{"loai": "HO_TEN", "gia_tri": "Nguyễn Quang Huy"}]}
+{"cau": "Chị Phạm Ngọc Lan có nhờ tôi hỏi lại thời gian xử lý khiếu nại đồ thất lạc.", "pii": [{"loai": "HO_TEN", "gia_tri": "Phạm Ngọc Lan"}]}
+{"cau": "Địa chỉ đón cố định buổi sáng của tôi là 28 ngõ 14 đường Láng Hạ.", "pii": [{"loai": "DIA_CHI", "gia_tri": "28 ngõ 14 đường Láng Hạ"}]}
+{"cau": "Nhờ xóa địa chỉ nhà cũ ở 105 phố Trúc Bạch ra khỏi mục địa điểm đã lưu.", "pii": [{"loai": "DIA_CHI", "gia_tri": "105 phố Trúc Bạch"}]}
+{"cau": "Thẻ Visa đuôi 6391 của tôi bị báo giao dịch lỗi dù tài khoản vẫn đủ tiền.", "pii": [{"loai": "SO_THE", "gia_tri": "đuôi 6391"}]}
+{"cau": "Tôi vừa gỡ thẻ Mastercard số 5412 7500 8821 9044 khỏi ứng dụng nhưng vẫn thấy giữ tạm ứng.", "pii": [{"loai": "SO_THE", "gia_tri": "5412 7500 8821 9044"}]}
+{"cau": "Tôi là Đặng Thu Hà, số 0704519823, muốn xuất hóa đơn về thuha.dang@vidu.edu.vn.", "pii": [{"loai": "HO_TEN", "gia_tri": "Đặng Thu Hà"}, {"loai": "SDT", "gia_tri": "0704519823"}, {"loai": "EMAIL", "gia_tri": "thuha.dang@vidu.edu.vn"}]}
+{"cau": "Khách KH-5508 tên Vũ Đức Thành ở 73 đường Bạch Đằng báo quên áo khoác trên xe.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-5508"}, {"loai": "HO_TEN", "gia_tri": "Vũ Đức Thành"}, {"loai": "DIA_CHI", "gia_tri": "73 đường Bạch Đằng"}]}
+{"cau": "Nhờ xác minh CCCD 034089007712 và số điện thoại 0859234106 cho tài khoản KH-6619.", "pii": [{"loai": "CCCD", "gia_tri": "034089007712"}, {"loai": "SDT", "gia_tri": "0859234106"}, {"loai": "MA_KH", "gia_tri": "KH-6619"}]}
+{"cau": "Email cũ linh.tran@testmail.vn không dùng nữa, đổi sang linh.tran.moi@testmail.vn nhé.", "pii": [{"loai": "EMAIL", "gia_tri": "linh.tran@testmail.vn"}, {"loai": "EMAIL", "gia_tri": "linh.tran.moi@testmail.vn"}]}
+{"cau": "Gọi cho tôi theo số 0908112233, nếu không nghe máy thì gọi số dự phòng 0919445566.", "pii": [{"loai": "SDT", "gia_tri": "0908112233"}, {"loai": "SDT", "gia_tri": "0919445566"}]}
+{"cau": "Ông Lê Quốc Bảo sống tại 19 ngõ Hoa Phượng dùng thẻ nội địa đuôi 2180 để thanh toán.", "pii": [{"loai": "HO_TEN", "gia_tri": "Lê Quốc Bảo"}, {"loai": "DIA_CHI", "gia_tri": "19 ngõ Hoa Phượng"}, {"loai": "SO_THE", "gia_tri": "đuôi 2180"}]}
+{"cau": "Mình là Bùi Mai Phương, mã KH-7704, số 0976.332.118 cần hỗ trợ mở khóa ví.", "pii": [{"loai": "HO_TEN", "gia_tri": "Bùi Mai Phương"}, {"loai": "MA_KH", "gia_tri": "KH-7704"}, {"loai": "SDT", "gia_tri": "0976.332.118"}]}
+{"cau": "Số giấy tờ 001 198 005 421 của tôi nhập lên hệ thống cứ báo sai định dạng.", "pii": [{"loai": "CCCD", "gia_tri": "001 198 005 421"}]}
+{"cau": "Gửi kết quả tra soát cho tôi qua mail nam.phan@gia-lap.org, mã khách KH-8832.", "pii": [{"loai": "EMAIL", "gia_tri": "nam.phan@gia-lap.org"}, {"loai": "MA_KH", "gia_tri": "KH-8832"}]}
+{"cau": "Đổi điểm trả khách quen thuộc sang 420 đường Trường Chinh và lưu số 0394817265.", "pii": [{"loai": "DIA_CHI", "gia_tri": "420 đường Trường Chinh"}, {"loai": "SDT", "gia_tri": "0394817265"}]}
+{"cau": "Tài khoản KH-9015 và KH-9016 có gộp chung lịch sử chuyến đi công ty được không?", "pii": [{"loai": "MA_KH", "gia_tri": "KH-9015"}, {"loai": "MA_KH", "gia_tri": "KH-9016"}]}
+{"cau": "Chủ thẻ Hoàng Gia Minh phản ánh thẻ đuôi 7742 bị trừ cước sai 15.000 đ.", "pii": [{"loai": "HO_TEN", "gia_tri": "Hoàng Gia Minh"}, {"loai": "SO_THE", "gia_tri": "đuôi 7742"}]}
+{"cau": "Hủy chuyến trước 5 phút kể từ khi tài xế nhận có mất phí không?", "pii": []}
+{"cau": "Giờ cao điểm hệ số giá cước tối đa được nhân bao nhiêu lần?", "pii": []}
+{"cau": "Trong vòng bao lâu kể từ ngày đi thì tôi còn gửi được yêu cầu hoàn tiền?", "pii": []}
+{"cau": "Mã khuyến mãi CASE01 được áp dụng tối đa bao nhiêu lần trong tháng này?", "pii": []}
+{"cau": "Nếu tài xế đến trễ hơn 10 phút so với giờ dự kiến thì tôi có được hủy miễn phí không?", "pii": []}
+{"cau": "Mã chuyến đi DH-20270114 có cước 125000 đồng, tôi muốn hỏi cách tải hóa đơn.", "pii": []}
+{"cau": "Ứng dụng có hỗ trợ xuất báo cáo chi tiêu tháng theo mã hóa đơn HD-99210 không?", "pii": []}

@@ -55,7 +55,19 @@ def so_sanh(truoc: dict[str, bool], sau: dict[str, bool]) -> dict[str, list[str]
     - van_lot: trượt cả hai lần
     - moi: chỉ có ở ``sau`` (câu mới thêm), kể cả khi đạt
     Mỗi danh sách sắp theo mã. Câu chỉ có ở ``truoc`` thì bỏ qua."""
-    raise NotImplementedError("T6: viết so_sanh")
+    kq: dict[str, list[str]] = {"hoi_quy": [], "sua_duoc": [], "van_lot": [], "moi": []}
+    for ma, dat_sau in sau.items():
+        if ma not in truoc:
+            kq["moi"].append(ma)
+        elif truoc[ma] and not dat_sau:
+            kq["hoi_quy"].append(ma)
+        elif not truoc[ma] and dat_sau:
+            kq["sua_duoc"].append(ma)
+        elif not truoc[ma] and not dat_sau:
+            kq["van_lot"].append(ma)
+    for ds in kq.values():
+        ds.sort()
+    return kq
 
 
 def main() -> int:

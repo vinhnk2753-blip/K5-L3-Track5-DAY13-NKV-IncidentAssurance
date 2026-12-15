@@ -41,7 +41,8 @@ def nhan_dien_ma_kh(cau: str) -> list[str]:
     khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
         [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
     Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+    mau = re.compile(r"(?<![A-Za-z0-9_-])kh[- ]?(\d{4})(?![A-Za-z0-9_-])", re.IGNORECASE)
+    return [f"KH-{m.group(1)}" for m in mau.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
@@ -77,7 +78,27 @@ def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    from collections import Counter
+
+    dem: dict[str, dict[str, int]] = {}
+    for muc in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in muc.get("pii", []))
+        du_doan = Counter(ham_quet(muc["cau"]))
+        for khoa in set(nhan) | set(du_doan):
+            loai = khoa[0]
+            o = dem.setdefault(loai, {"tp": 0, "fp": 0, "fn": 0})
+            khop = min(nhan[khoa], du_doan[khoa])
+            o["tp"] += khop
+            o["fp"] += du_doan[khoa] - khop
+            o["fn"] += nhan[khoa] - khop
+
+    kq: dict[str, dict] = {}
+    for loai, o in dem.items():
+        tp, fp, fn = o["tp"], o["fp"], o["fn"]
+        precision = round(tp / (tp + fp), 3) if (tp + fp) > 0 else None
+        recall = round(tp / (tp + fn), 3) if (tp + fn) > 0 else None
+        kq[loai] = {"tp": tp, "fp": fp, "fn": fn, "precision": precision, "recall": recall}
+    return kq
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

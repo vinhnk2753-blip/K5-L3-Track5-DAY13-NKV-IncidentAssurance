@@ -1,3 +1,17 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]},
+  {"cau": "Tôi cần tra cứu hồ sơ cho mã KH-1042.", "mong_doi": ["KH-1042"]},
+  {"cau": "Chữ thường kh-0289 có hợp lệ không?", "mong_doi": ["KH-0289"]},
+  {"cau": "Khách viết hoa lẫn thường Kh-0915 cần hỗ trợ hoàn tiền.", "mong_doi": ["KH-0915"]},
+  {"cau": "Gõ thiếu dấu gạch nối KH0530 vẫn phải nhận diện đúng.", "mong_doi": ["KH-0530"]},
+  {"cau": "Gõ dấu cách thay gạch nối kh 0774 khi nhắn tin nhanh.", "mong_doi": ["KH-0774"]},
+  {"cau": "So sánh hai tài khoản KH-1001, kh 1002 và KH1003 trong cùng câu.", "mong_doi": ["KH-1001", "KH-1002", "KH-1003"]},
+  {"cau": "(KH-4488) vừa gửi yêu cầu xóa lịch sử chuyến đi!", "mong_doi": ["KH-4488"]},
+  {"cau": "Năm chữ số KH-12345 không phải mã khách hàng CaseCo.", "mong_doi": []},
+  {"cau": "Chỉ có ba chữ số KH-123 nên bỏ qua.", "mong_doi": []},
+  {"cau": "Dính vào tiền tố chữ cái XKH-0042 hoặc hậu tố KH-0042A đều không tính.", "mong_doi": []},
+  {"cau": "Mã nối thêm hậu tố KH-0042-9 là mã đơn hàng, không phải mã khách.", "mong_doi": []},
+  {"cau": "Mã khuyến mãi CASE01 và mã hóa đơn HD-9921 không chứa mã khách.", "mong_doi": []},
+  {"cau": "Mã lỗi KH-ABCD chỉ gồm chữ cái nên trả danh sách rỗng.", "mong_doi": []},
+  {"cau": "Phí hủy chuyến sau 5 phút là 10.000 đ, không có mã khách nào.", "mong_doi": []}
 ]
