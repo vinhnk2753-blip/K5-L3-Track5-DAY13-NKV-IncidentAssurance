@@ -1,4 +1,8 @@
 ma_dieu_khoan,vi_sao_can,cau_de_xuat
-…,…,…
-…,…,…
-…,…,…
+KHONG_HUAN_LUYEN,"Ngăn việc sử dụng dữ liệu khách hàng ngoài mục đích cung cấp dịch vụ","Nhà cung cấp không được sử dụng dữ liệu đầu vào và đầu ra của CaseCo để huấn luyện hoặc cải thiện mô hình nếu chưa được CaseCo chấp thuận bằng văn bản và có căn cứ pháp lý phù hợp."
+NOI_LUU_DU_LIEU,"Kiểm soát nơi xử lý dữ liệu và rủi ro chuyển dữ liệu xuyên biên giới","Nhà cung cấp phải công bố quốc gia lưu trữ và xử lý dữ liệu; mọi thay đổi địa điểm phải được CaseCo chấp thuận trước bằng văn bản."
+QUYEN_KIEM_TOAN,"Cho phép CaseCo xác minh các biện pháp kiểm soát của nhà cung cấp","CaseCo có quyền kiểm toán định kỳ hằng năm và yêu cầu cung cấp bằng chứng kiểm soát hoặc báo cáo kiểm toán độc lập khi xảy ra sự cố."
+BAO_SU_CO,"Đảm bảo CaseCo có đủ thời gian khoanh vùng và thực hiện nghĩa vụ thông báo","Nhà cung cấp phải thông báo cho CaseCo trong vòng 12 giờ kể từ khi phát hiện sự cố ảnh hưởng hoặc có khả năng ảnh hưởng đến dữ liệu và hệ thống của CaseCo."
+NHA_THAU_PHU,"Kiểm soát các bên thứ ba có quyền xử lý dữ liệu khách hàng","Nhà cung cấp phải công bố danh sách bên xử lý phụ và thông báo trước ít nhất 30 ngày khi thay đổi; các bên xử lý phụ phải tuân thủ nghĩa vụ bảo vệ dữ liệu tương đương."
+BAO_TRUOC_DOI_MO_HINH,"Ngăn thay đổi mô hình làm mất hiệu lực kết quả kiểm định trước đó","Nhà cung cấp phải thông báo trước ít nhất 30 ngày khi thay đổi hoặc ngừng phiên bản mô hình và cung cấp môi trường để CaseCo kiểm thử trước khi chuyển đổi."
+RUT_LUI,"Đảm bảo khả năng chuyển đổi nhà cung cấp và kiểm soát dữ liệu sau khi chấm dứt","Khi chấm dứt hợp đồng nhà cung cấp phải hoàn trả dữ liệu theo định dạng có thể đọc được bằng máy và xóa dữ liệu trong vòng 30 ngày trừ trường hợp pháp luật yêu cầu lưu giữ; đồng thời cung cấp xác nhận bằng văn bản."
